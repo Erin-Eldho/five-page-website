@@ -70,7 +70,7 @@ export function initTeamPage() {
         image.alt = `Placeholder portrait for ${user.name}`;
         image.width = 150;
         image.height = 150;
-        image.loading = "lazy";
+        image.loading = user.id === 1 ? "eager" : "lazy";
         const caption = document.createElement("figcaption");
         caption.textContent = user.name;
         figure.append(image, caption);
