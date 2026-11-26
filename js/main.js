@@ -1,59 +1,74 @@
 /* global navigator */
 import { initMobileNav } from "./components/nav.js";
 import { initDarkMode } from "./components/darkMode.js";
-import { initAccordion } from "./components/accordion.js";
 import { initBackToTop } from "./components/backToTop.js";
-import { initGitHubProfile } from "./github_profile.js";
-import { initServicesSearch } from "./services_search.js";
-import { initGalleryLightbox } from "./gallery_lightbox.js";
-import { initScrollAnimations } from "./scroll_animations.js";
-import { initBlogComments } from "./blog.js";
-import { initInfiniteScroll } from "./infinite_scroll.js";
-import { initBlogReading } from "./progress_bar.js";
-import { initContactForm } from "./form_validator.js";
-import { initTeamPage } from "./team.js";
-import { initLatestPosts } from "./home_latest.js";
 
-// Initialize shared components
+// Shared
 initMobileNav();
 initDarkMode();
 initBackToTop();
 
-// Initialize Home page functionality
+// Home
 if (document.querySelector(".features-grid")) {
-    initScrollAnimations();
-    initLatestPosts();
+    import("./scroll_animations.js").then(({ initScrollAnimations }) => {
+        initScrollAnimations();
+    });
+
+    import("./home_latest.js").then(({ initLatestPosts }) => {
+        initLatestPosts();
+    });
 }
 
-// Initialize Blog page functionality
+// Blog
 if (document.getElementById("reading-progress")) {
-    initBlogReading();
-    initBlogComments();
-    initInfiniteScroll();
+    Promise.all([
+        import("./progress_bar.js"),
+        import("./blog.js"),
+        import("./infinite_scroll.js")
+    ]).then(([reading, comments, infiniteScroll]) => {
+        reading.initBlogReading();
+        comments.initBlogComments();
+        infiniteScroll.initInfiniteScroll();
+    });
 }
 
-// Initialize About page functionality
+// About
 if (document.getElementById("github-form")) {
-    initGitHubProfile();
+    import("./github_profile.js").then(({ initGitHubProfile }) => {
+        initGitHubProfile();
+    });
 }
 
-// Initialize Services page functionality
+// Services
 if (document.getElementById("service-search")) {
-    initServicesSearch();
-    initAccordion();
+    Promise.all([
+        import("./services_search.js"),
+        import("./components/accordion.js")
+    ]).then(([search, accordion]) => {
+        search.initServicesSearch();
+        accordion.initAccordion();
+    });
 }
 
-// Initialize Team page functionality
-initTeamPage();
+// Team
+if (document.querySelector(".team-grid")) {
+    import("./team.js").then(({ initTeamPage }) => {
+        initTeamPage();
+    });
+}
 
-// Initialize Contact page functionality
+// Contact
 if (document.getElementById("contact-form")) {
-    initContactForm();
+    import("./form_validator.js").then(({ initContactForm }) => {
+        initContactForm();
+    });
 }
 
-// Initialize Gallery page functionality
+// Gallery
 if (document.getElementById("lightbox")) {
-    initGalleryLightbox();
+    import("./gallery_lightbox.js").then(({ initGalleryLightbox }) => {
+        initGalleryLightbox();
+    });
 }
 
 // Register Service Worker
