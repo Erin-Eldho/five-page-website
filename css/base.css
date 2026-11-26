@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap');
+
 *,
 *::before,
 *::after {
@@ -27,7 +29,7 @@
     --color-surface: #FFF;
     --color-border: #E8CDD5;
     --color-recommended: #F8E8EC;
-    --font-family: arial, sans-serif;
+    --font-family: 'Lora', serif;
     --color-nav-text: #FFF;
     --color-button-text: #FFF;
     --color-footer-text: #FFF;

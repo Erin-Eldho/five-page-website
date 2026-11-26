@@ -1,4 +1,4 @@
-const STATIC_CACHE = "black-pearl-static-v2";
+const STATIC_CACHE = "black-pearl-static-v3";
 const API_CACHE = "black-pearl-api-v1";
 
 const PRECACHE_URLS = [
